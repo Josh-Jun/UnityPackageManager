@@ -19,7 +19,7 @@ namespace App.Runtime
             Global.AppConfig = Resources.Load<AppConfig>(APP_CONFIG_PATH);
             LauncherEventArgsConfig = Resources.Load<CrossAssemblyEventArgsConfig>(EVENT_CONFIG_PATH);
             // 加载配置文件之后，热更之前事件
-            LauncherEventArgsConfig.Execute(new CrossAssemblyEventArgsData<string>("LoadAppConfigCompletedEvent"));
+            LauncherEventArgsConfig.Execute(CrossAssemblyEventArgsData.Create("LoadAppConfigCompletedEvent"));
             // 弹出隐私UI界面，启动脚本热更
             HotfixView.Instance.Startup(() =>
             {
@@ -27,13 +27,13 @@ namespace App.Runtime
                 YooAssets.Initialize();
                 UniTask.Void(async () =>
                 {
-                    LauncherEventArgsConfig.Execute(new CrossAssemblyEventArgsData<string>("HotfixBeforeEvent"));
+                    LauncherEventArgsConfig.Execute(CrossAssemblyEventArgsData.Create("HotfixBeforeEvent"));
                     // 热更之前事件
                     await UniTask.WaitUntil(() => CanMoveNext);
                     // 创建默认包
                     await Assets.UpdatePackage(AssetPackage.BuiltinPackage, HotfixView.Instance.SetDownloadProgress, true);
                     // 热更之后事件
-                    LauncherEventArgsConfig.Execute(new CrossAssemblyEventArgsData<string>("HotfixAfterEvent"));
+                    LauncherEventArgsConfig.Execute(CrossAssemblyEventArgsData.Create("HotfixAfterEvent"));
                     // 加载AppScene
                     await Assets.LoadSceneAsync(AssetPath.AppScene);
                 });

@@ -9,6 +9,26 @@
 
 using System;
 
+public static class CrossAssemblyEventArgsData
+{
+    public static CrossAssemblyEventArgsData<T> Create<T>(T arg)
+    {
+        return new CrossAssemblyEventArgsData<T>(arg);
+    }
+    public static CrossAssemblyEventArgsDataBase Create<T1, T2>(T1 arg1, T2 arg2)
+    {
+        return new CrossAssemblyEventArgsData<T1, T2>(arg1, arg2);
+    }
+    public static CrossAssemblyEventArgsDataBase Create<T1, T2, T3>(T1 arg1, T2 arg2, T3 arg3)
+    {
+        return new CrossAssemblyEventArgsData<T1, T2, T3>(arg1, arg2, arg3);
+    }
+    public static CrossAssemblyEventArgsDataBase Create<T1, T2, T3, T4>(T1 arg1, T2 arg2, T3 arg3, T4 arg4)
+    {
+        return new CrossAssemblyEventArgsData<T1, T2, T3, T4>(arg1, arg2, arg3, arg4);
+    }
+}
+
 [Serializable]
 public class CrossAssemblyEventArgsData<T> : CrossAssemblyEventArgsDataBase
 {

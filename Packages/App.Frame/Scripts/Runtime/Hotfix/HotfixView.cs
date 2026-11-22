@@ -51,7 +51,7 @@ namespace App.Runtime.Hotfix
                 callback?.Invoke();
                 return;
             }
-            HotfixEventArgsConfig.Execute(new CrossAssemblyEventArgsData<Action>(callback));
+            HotfixEventArgsConfig.Execute(CrossAssemblyEventArgsData.Create(callback));
         }
 
         public void SetDownloadProgress(DownloadUpdateData data)

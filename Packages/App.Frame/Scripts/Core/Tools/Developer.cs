@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace App.Core.Tools
 {
-    public static class Developer
+    public static partial class Developer
     {
         #region TimeStamp
 
@@ -62,10 +62,10 @@ namespace App.Core.Tools
                 @event.functionName = "AnimationEventFloatCallback";
                 @event.floatParameter = parameter as float? ?? 0;
             }
-            else if (type == typeof(UnityEngine.Object))
+            else if (type == typeof(Object))
             {
                 @event.functionName = "AnimationEventObjectCallback";
-                @event.objectReferenceParameter = parameter as UnityEngine.Object;
+                @event.objectReferenceParameter = parameter as Object;
             }
             else
             {
@@ -331,11 +331,6 @@ namespace App.Core.Tools
 
         #region Get Or Add Component
 
-        public static RectTransform RectTransform(this Component component)
-        {
-            return component.transform as RectTransform;
-        }
-
         /// <summary>
         /// 获取GameObject上的组件
         /// </summary>
@@ -380,6 +375,88 @@ namespace App.Core.Tools
             }
 
             return t;
+        }
+
+        #endregion
+
+        #region Event
+
+        #region Button AddListener params
+        
+        /// <summary>
+        /// 多个参数的Button点击事件
+        /// </summary>
+        /// <param name="btn"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void AddListener<T>(this Button btn, UnityAction<T> cb, T arg)
+        {
+            if (btn == null)
+            {
+                Log.E($"Button({btn}) is null!!!");
+                return;
+            }
+
+            btn.onClick.AddListener(() => { cb?.Invoke(arg); });
+        }
+
+        /// <summary>
+        /// 多个参数的Button点击事件
+        /// </summary>
+        /// <param name="btn"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void AddListener<T0, T1>(this Button btn, UnityAction<T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (btn == null)
+            {
+                Log.E($"Button({btn}) is null!!!");
+                return;
+            }
+
+            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1); });
+        }
+
+        /// <summary>
+        /// 多个参数的Button点击事件
+        /// </summary>
+        /// <param name="btn"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void AddListener<T0, T1, T2>(this Button btn, UnityAction<T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (btn == null)
+            {
+                Log.E($"Button({btn}) is null!!!");
+                return;
+            }
+
+            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1, arg2); });
+        }
+
+        /// <summary>
+        /// 多个参数的Button点击事件
+        /// </summary>
+        /// <param name="btn"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        /// <param name="arg3"></param>
+        public static void AddListener<T0, T1, T2, T3>(this Button btn, UnityAction<T0, T1, T2, T3> cb, T0 arg0, T1 arg1,
+            T2 arg2, T3 arg3)
+        {
+            if (btn == null)
+            {
+                Log.E($"Button({btn}) is null!!!");
+                return;
+            }
+
+            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1, arg2, arg3); });
         }
 
         #endregion
@@ -572,102 +649,6 @@ namespace App.Core.Tools
         
         #endregion
         
-        #region BtnOnClick params
-        
-        /// <summary>
-        /// 多个参数的Button点击事件
-        /// </summary>
-        /// <param name="btn"></param>
-        /// <param name="cb"></param>
-        public static void BtnOnClick(this Button btn, UnityAction cb)
-        {
-            if (btn == null)
-            {
-                Log.E($"Button({btn}) is null!!!");
-                return;
-            }
-
-            btn.onClick.AddListener(cb);
-        }
-
-        /// <summary>
-        /// 多个参数的Button点击事件
-        /// </summary>
-        /// <param name="btn"></param>
-        /// <param name="cb"></param>
-        /// <param name="arg"></param>
-        public static void BtnOnClick<T>(this Button btn, UnityAction<T> cb, T arg)
-        {
-            if (btn == null)
-            {
-                Log.E($"Button({btn}) is null!!!");
-                return;
-            }
-
-            btn.onClick.AddListener(() => { cb?.Invoke(arg); });
-        }
-
-        /// <summary>
-        /// 多个参数的Button点击事件
-        /// </summary>
-        /// <param name="btn"></param>
-        /// <param name="cb"></param>
-        /// <param name="arg0"></param>
-        /// <param name="arg1"></param>
-        public static void BtnOnClick<T0, T1>(this Button btn, UnityAction<T0, T1> cb, T0 arg0, T1 arg1)
-        {
-            if (btn == null)
-            {
-                Log.E($"Button({btn}) is null!!!");
-                return;
-            }
-
-            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1); });
-        }
-
-        /// <summary>
-        /// 多个参数的Button点击事件
-        /// </summary>
-        /// <param name="btn"></param>
-        /// <param name="cb"></param>
-        /// <param name="arg0"></param>
-        /// <param name="arg1"></param>
-        /// <param name="arg2"></param>
-        public static void BtnOnClick<T0, T1, T2>(this Button btn, UnityAction<T0, T1, T2> cb, T0 arg0, T1 arg1,
-            T2 arg2)
-        {
-            if (btn == null)
-            {
-                Log.E($"Button({btn}) is null!!!");
-                return;
-            }
-
-            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1, arg2); });
-        }
-
-        /// <summary>
-        /// 多个参数的Button点击事件
-        /// </summary>
-        /// <param name="btn"></param>
-        /// <param name="cb"></param>
-        /// <param name="arg0"></param>
-        /// <param name="arg1"></param>
-        /// <param name="arg2"></param>
-        /// <param name="arg3"></param>
-        public static void BtnOnClick<T0, T1, T2, T3>(this Button btn, UnityAction<T0, T1, T2, T3> cb, T0 arg0, T1 arg1,
-            T2 arg2, T3 arg3)
-        {
-            if (btn == null)
-            {
-                Log.E($"Button({btn}) is null!!!");
-                return;
-            }
-
-            btn.onClick.AddListener(() => { cb?.Invoke(arg0, arg1, arg2, arg3); });
-        }
-
-        #endregion
-
         #region OnDown params
 
         /// <summary>
@@ -1043,6 +1024,590 @@ namespace App.Core.Tools
         }
 
         #endregion
+        
+        #region OnHover params
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        public static void OnHover(this GameObject go, UnityAction<bool> cb)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onHover = (obj, isHover) => { cb?.Invoke(isHover); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnHover<T>(this GameObject go, UnityAction<bool, T> cb, T arg)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnHover<T0, T1>(this GameObject go, UnityAction<bool, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnHover<T0, T1, T2>(this GameObject go, UnityAction<bool, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg0, arg1, arg2); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        public static void OnHover(this Component com, UnityAction<bool> cb)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onHover = (obj, isHover) => { cb?.Invoke(isHover); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnHover<T>(this Component com, UnityAction<bool, T> cb, T arg)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnHover<T0, T1>(this Component com, UnityAction<bool, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnHover<T0, T1, T2>(this Component com, UnityAction<bool, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onHover = (obj, isHover) => { cb?.Invoke(isHover, arg0, arg1, arg2); };
+        }
+
+        #endregion
+
+        #region OnBeginDrag params
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        public static void OnBeginDrag(this GameObject go, UnityAction<Vector2> cb)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onBeginDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnBeginDrag<T>(this GameObject go, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnBeginDrag<T0, T1>(this GameObject go, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnBeginDrag<T0, T1, T2>(this GameObject go, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        public static void OnBeginDrag(this Component com, UnityAction<Vector2> cb)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onBeginDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnBeginDrag<T>(this Component com, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnBeginDrag<T0, T1>(this Component com, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnBeginDrag<T0, T1, T2>(this Component com, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onBeginDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        #endregion
+
+        #region OnDrag params
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        public static void OnDrag(this GameObject go, UnityAction<Vector2> cb)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnDrag<T>(this GameObject go, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnDrag<T0, T1>(this GameObject go, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnDrag<T0, T1, T2>(this GameObject go, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        public static void OnDrag(this Component com, UnityAction<Vector2> cb)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnDrag<T>(this Component com, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnDrag<T0, T1>(this Component com, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnDrag<T0, T1, T2>(this Component com, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        #endregion
+
+        #region OnEndDrag params
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        public static void OnEndDrag(this GameObject go, UnityAction<Vector2> cb)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onEndDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnEndDrag<T>(this GameObject go, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnEndDrag<T0, T1>(this GameObject go, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的GameObject点击事件
+        /// </summary>
+        /// <param name="go"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnEndDrag<T0, T1, T2>(this GameObject go, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (go == null)
+            {
+                Log.E($"GameObject({go.name}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(go).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        public static void OnEndDrag(this Component com, UnityAction<Vector2> cb)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onEndDrag = (obj, delta) => { cb?.Invoke(delta); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg"></param>
+        public static void OnEndDrag<T>(this Component com, UnityAction<Vector2, T> cb, T arg)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        public static void OnEndDrag<T0, T1>(this Component com, UnityAction<Vector2, T0, T1> cb, T0 arg0, T1 arg1)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1); };
+        }
+
+        /// <summary>
+        /// 多个参数的组件点击事件
+        /// </summary>
+        /// <param name="com"></param>
+        /// <param name="cb"></param>
+        /// <param name="arg0"></param>
+        /// <param name="arg1"></param>
+        /// <param name="arg2"></param>
+        public static void OnEndDrag<T0, T1, T2>(this Component com, UnityAction<Vector2, T0, T1, T2> cb, T0 arg0, T1 arg1,
+            T2 arg2)
+        {
+            if (com == null)
+            {
+                Log.E($"Component({com}) is null!!!");
+                return;
+            }
+
+            EventListener.Get(com).onEndDrag = (obj, delta) => { cb?.Invoke(delta, arg0, arg1, arg2); };
+        }
+
+        #endregion
 
         #region EventTrigger
 
@@ -1240,7 +1805,9 @@ namespace App.Core.Tools
 
         #endregion
 
-        #region Find Objects
+        #endregion
+        
+        #region Find Children
 
         /// <summary>
         /// 根据路径查找gameObject
@@ -1274,40 +1841,6 @@ namespace App.Core.Tools
             }
 
             return com.transform.Find(path).gameObject;
-        }
-
-        /// <summary>
-        /// 根据路径查找组件
-        /// </summary>
-        /// <param name="go"></param>
-        /// <param name="path"></param>
-        /// <returns></returns>
-        public static Component FindComponent(this GameObject go, string path)
-        {
-            if (go == null)
-            {
-                Log.E($"GameObject({go.name}) is null!!!");
-                return null;
-            }
-
-            return go.transform.Find(path).GetComponent<Component>();
-        }
-
-        /// <summary>
-        /// 根据路径查找组件
-        /// </summary>
-        /// <param name="com"></param>
-        /// <param name="path"></param>
-        /// <returns></returns>
-        public static Component FindComponent(this Component com, string path)
-        {
-            if (com == null)
-            {
-                Log.E($"Component({com}) is null!!!");
-                return null;
-            }
-
-            return com.transform.Find(path).GetComponent<Component>();
         }
 
         /// <summary>
@@ -1408,62 +1941,6 @@ namespace App.Core.Tools
         /// <param name="gomeObject">要在其中进行查找的父物体</param>
         /// <param name="childName">待查找的子物体名称，可以是"/"分割的多级名称</param>
         /// <returns></returns>
-        public static Component FindDeepComponent(this GameObject gomeObject, string childName)
-        {
-            if (gomeObject == null)
-            {
-                Log.E($"GameObject({gomeObject.name}) is null!!!");
-                return null;
-            }
-
-            var transform = gomeObject.transform.Find(childName);
-            if (transform == null)
-            {
-                foreach (Transform trs in gomeObject.transform)
-                {
-                    transform = trs.gameObject.FindDeepComponent(childName).transform;
-                    if (transform != null)
-                        return transform.GetComponent<Component>();
-                }
-            }
-
-            return transform.GetComponent<Component>();
-        }
-
-        /// <summary>
-        /// 查找本游戏物体下的特定名称的子物体系统，并将其返回
-        /// </summary>
-        /// <param name="com">要在其中进行查找的父物体</param>
-        /// <param name="childName">待查找的子物体名称，可以是"/"分割的多级名称</param>
-        /// <returns></returns>
-        public static Component FindDeepComponet(this Component com, string childName)
-        {
-            if (com == null)
-            {
-                Log.E($"Component({com}) is null!!!");
-                return null;
-            }
-
-            var transform = com.transform.Find(childName);
-            if (transform == null)
-            {
-                foreach (Transform trs in com.transform)
-                {
-                    transform = trs.FindDeepComponet(childName).transform;
-                    if (transform != null)
-                        return transform.GetComponent<Component>();
-                }
-            }
-
-            return transform.GetComponent<Component>();
-        }
-
-        /// <summary>
-        /// 查找本游戏物体下的特定名称的子物体系统，并将其返回
-        /// </summary>
-        /// <param name="gomeObject">要在其中进行查找的父物体</param>
-        /// <param name="childName">待查找的子物体名称，可以是"/"分割的多级名称</param>
-        /// <returns></returns>
         public static T FindDeepComponent<T>(this GameObject gomeObject, string childName) where T : Component
         {
             if (gomeObject == null)
@@ -1492,7 +1969,7 @@ namespace App.Core.Tools
         /// <param name="com">要在其中进行查找的父物体</param>
         /// <param name="childName">待查找的子物体名称，可以是"/"分割的多级名称</param>
         /// <returns></returns>
-        public static T FindDeepComponet<T>(this Component com, string childName) where T : Component
+        public static T FindDeepComponent<T>(this Component com, string childName) where T : Component
         {
             if (com == null)
             {
@@ -1505,7 +1982,7 @@ namespace App.Core.Tools
             {
                 foreach (Transform trs in com.transform)
                 {
-                    transform = trs.FindDeepComponet<T>(childName).transform;
+                    transform = trs.FindDeepComponent<T>(childName).transform;
                     if (transform != null)
                         return transform.GetComponent<T>();
                 }
@@ -1516,26 +1993,105 @@ namespace App.Core.Tools
 
         #endregion
 
-        #region FindLoopSelectable
-
-        /// <summary>
-        /// 循环查找Selectable
-        /// </summary>
-        /// <param name="current"></param>
-        /// <param name="dir"></param>
-        /// <returns></returns>
-        public static Selectable FindLoopSelectable(this Selectable current, Vector3 dir)
+        #region Color
+        
+        public static string SetColor(this string str, Color color)
         {
-            var first = current.FindSelectable(dir); //用一个向量Vector3去寻找第一个Selectable
-            if (first != null) //如果下一个为null，用递归方法循环继续寻找第一个
-            {
-                current = first.FindLoopSelectable(dir);
-            }
+            return $"<color=#{ColorUtility.ToHtmlStringRGBA(color)}>{str}</color>";
+        }
 
-            return current;
+        public static Color ToColor(this string str)
+        {
+            return ColorUtility.TryParseHtmlString(str, out var color) ? color : Color.black;
+        }
+        public static string ToHex(this Color color)
+        {
+            return $"#{ColorUtility.ToHtmlStringRGBA(color)}";
         }
 
         #endregion
+
+        #region Transform & GameObject
+
+        public static RectTransform RectTransform(this Component component)
+        {
+            return component.transform as RectTransform;
+        }
+
+        public static RectTransform RectTransform(this GameObject go)
+        {
+            return go.transform as RectTransform;
+        }
+        
+        public static void Clear(this GameObject go, bool deleteActive = true)
+        {
+            foreach (Transform child in go.transform)
+            {
+                if (deleteActive)
+                {
+                    if (!child.gameObject.activeSelf) continue;
+                }
+                Object.Destroy(child.gameObject);
+            }
+        }
+
+        public static void Clear(this Component component, bool deleteActive = true)
+        {
+            foreach (Transform child in component.transform)
+            {
+                if (deleteActive)
+                {
+                    if (!child.gameObject.activeSelf) continue;
+                }
+                Object.Destroy(child.gameObject);
+            }
+        }
+
+        public static void SetLayer(this GameObject go, string layerName, bool containsChildren = true)
+        {
+            var layer = LayerMask.NameToLayer(layerName);
+            go.layer = layer;
+            if (!containsChildren) return;
+            var children = go.GetComponentsInChildren<Transform>();
+            foreach (var child in children)
+            {
+                child.gameObject.layer = layer;
+            }
+        }
+
+        public static void SetLayer(this GameObject go, int layer, bool containsChildren = true)
+        {
+            go.layer = layer;
+            if (!containsChildren) return;
+            var children = go.GetComponentsInChildren<Transform>();
+            foreach (var child in children)
+            {
+                child.gameObject.layer = layer;
+            }
+        }
+
+        public static void Reset(this GameObject go)
+        {
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+        }
+
+        public static void Reset(this Transform transform)
+        {
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = Vector3.one;
+        }
+
+        #endregion
+
+        #region String
+
+        public static string TrimAll(this string str)
+        {
+            return Regex.Replace(str, @"\s+", string.Empty);
+        }
 
         #region String2Vector3
 
@@ -1675,101 +2231,6 @@ namespace App.Core.Tools
         }
 
         #endregion
-
-        #region Color
-        
-        public static string SetColor(this string str, Color color)
-        {
-            return $"<color=#{ColorUtility.ToHtmlStringRGBA(color)}>{str}</color>";
-        }
-
-        public static Color ToColor(this string str)
-        {
-            return ColorUtility.TryParseHtmlString(str, out var color) ? color : Color.black;
-        }
-        public static string ToHex(this Color color)
-        {
-            return $"#{ColorUtility.ToHtmlStringRGBA(color)}";
-        }
-
-        #endregion
-
-        #region Transform & GameObject
-
-        public static RectTransform RectTransform(this GameObject go)
-        {
-            return go.transform as RectTransform;
-        }
-        
-        public static void Clear(this GameObject go, bool deleteActive = true)
-        {
-            foreach (Transform child in go.transform)
-            {
-                if (deleteActive)
-                {
-                    if (!child.gameObject.activeSelf) continue;
-                }
-                Object.Destroy(child.gameObject);
-            }
-        }
-
-        public static void Clear(this Transform transform, bool deleteActive = true)
-        {
-            foreach (Transform child in transform)
-            {
-                if (deleteActive)
-                {
-                    if (!child.gameObject.activeSelf) continue;
-                }
-                Object.Destroy(child.gameObject);
-            }
-        }
-        
-        public static void SetLayer(this GameObject go, string layerName, bool containsChildren = true)
-        {
-            var layer = LayerMask.NameToLayer(layerName);
-            go.layer = layer;
-            if (!containsChildren) return;
-            var children = go.GetComponentsInChildren<Transform>();
-            foreach (var child in children)
-            {
-                child.gameObject.layer = layer;
-            }
-        }
-
-        public static void SetLayer(this GameObject go, int layer, bool containsChildren = true)
-        {
-            go.layer = layer;
-            if (!containsChildren) return;
-            var children = go.GetComponentsInChildren<Transform>();
-            foreach (var child in children)
-            {
-                child.gameObject.layer = layer;
-            }
-        }
-
-        public static void Reset(this GameObject go)
-        {
-            go.transform.localPosition = Vector3.zero;
-            go.transform.localRotation = Quaternion.identity;
-            go.transform.localScale = Vector3.one;
-        }
-
-        public static void Reset(this Transform transform)
-        {
-            transform.localPosition = Vector3.zero;
-            transform.localRotation = Quaternion.identity;
-            transform.localScale = Vector3.one;
-        }
-
-        #endregion
-
-        #region String
-
-        public static string TrimAll(this string str)
-        {
-            return Regex.Replace(str, @"\s+", string.Empty);
-        }
 
         #endregion
     }

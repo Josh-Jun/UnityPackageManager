@@ -61,7 +61,7 @@ namespace UnityEngine.UI
         {
             Selectable next = current.FindSelectable(dir);
             if (next == null) //如果下一个为空就向上找到第一个
-                next = current.FindLoopSelectable(-dir);
+                next = FindLoopSelectable(current, -dir);
             return next;
         }
 
@@ -92,6 +92,22 @@ namespace UnityEngine.UI
         public void OnDeselect(BaseEventData eventData)
         {
             isSelect = false;
+        }
+        /// <summary>
+        /// 循环查找Selectable
+        /// </summary>
+        /// <param name="current"></param>
+        /// <param name="dir"></param>
+        /// <returns></returns>
+        public static Selectable FindLoopSelectable(Selectable current, Vector3 dir)
+        {
+            var first = current.FindSelectable(dir); //用一个向量Vector3去寻找第一个Selectable
+            if (first != null) //如果下一个为null，用递归方法循环继续寻找第一个
+            {
+                current = FindLoopSelectable(first, dir);
+            }
+
+            return current;
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Net;
 
 namespace App.Core.Tools
 {
-    public static class Utils
+    public static partial class Utils
     {
         #region var
 
